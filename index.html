@@ -289,7 +289,7 @@ const strip=({id,...r})=>r;
 function catOpts(k,sel){$('cat').innerHTML=cats.filter(c=>c.kind===k&&(!c.hidden||c.id===sel)).map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');if(sel)$('cat').value=sel;gshow()}
 function chips(){$('cg').innerHTML=[...$('cat').options].map(o=>`<button type="button" class="tile" data-pick="${esc(o.value)}" aria-pressed="${o.value===$('cat').value}">${ico(o.value)}<b>${esc(o.textContent)}</b></button>`).join('');document.querySelectorAll('[data-kind]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.kind===ed?.k))}
 const totOf=(c,m)=>{const k=Object.keys(c.totals||{}).filter(x=>x<=m).sort().pop();return k?{v:c.totals[k],from:k}:{v:c.total||0,from:''}};
-const isStu=id=>{const c=cats.find(c=>c.id===id);return c?.kind==='in'&&c.id!=='i5'&&c.id!=='gin'};
+const isStu=id=>{const c=cats.find(c=>c.id===id);return c?.kind==='in'&&c.id!=='i5'&&c.id!=='gin'&&!c.nostu};
 function calc(){const n=num($('sn').value),p=num($('sp').value),ok=Number.isInteger(n)&&n>0&&p>0;if(ok)$('amt').value=Math.round(n*p*100)/100;hintS()}
 function hintS(){const n=num($('sn').value),p=num($('sp').value),a=num($('amt').value);$('sh').textContent=n>0&&p>0?`${n} × ${p} = ${Math.round(n*p*100)/100} ج.م`:n>0&&a>0?`متوسط الطالب ${Math.round(a/n*100)/100} ج.م`:'اكتب الاتنين والإجمالي يتحسب لوحده، أو العدد بس.'}
 function lastP(){if(ed.old||ed.man)return;const t=isStu($('cat').value)&&[...tx].sort(newest).find(t=>t.cat===$('cat').value&&t.price);$('sp').value=t?t.price:'';calc()}
@@ -322,7 +322,7 @@ $('fg').onsubmit=e=>{e.preventDefault();if($('fg').querySelector('.go').disabled
 $('fc2').onsubmit=e=>{e.preventDefault();if($('fc2').querySelector('.go').disabled)return;const n=$('cn').value.trim();if(!n)return bad($('dc'),'اكتب اسم الفئة.','cn');
  const T=$('ctl').hidden||!$('ct').value.trim()?0:num($('ct').value);if(!Number.isInteger(T))return bad($('dc'),'عدد الطلاب لازم يكون رقم صحيح.','ct');
  const cb=$('cbl').hidden||!$('cb').value.trim()?0:num($('cb').value);if(isNaN(cb))return bad($('dc'),'اكتب الميزانية رقم.','cb');const totals={...(ed.old?.totals||{})};if($('ct').value.trim()!==ed.was)totals[ed.m]=T;
- save($('dc'),col.cats.doc(ed.id),{budget:cb,total:ed.old?.total||0,totals,kind:ed.k,name:n,hidden:!!ed.old?.hidden},()=>say('اتحفظت الفئة'))};
+ save($('dc'),col.cats.doc(ed.id),{nostu:!!ed.old?.nostu,budget:cb,total:ed.old?.total||0,totals,kind:ed.k,name:n,hidden:!!ed.old?.hidden},()=>say('اتحفظت الفئة'))};
 $('fs').onsubmit=e=>{e.preventDefault();if($('fs').querySelector('.go').disabled)return;const D=$('ds'),raw=$('sb').value.trim(),neg=/^[-−]/.test(raw),b=num(raw.replace(/^[-−]/,'')||0),m=num($('sm').value||0);
  if(isNaN(b))return bad(D,'اكتب الرصيد رقم.','sb');if(isNaN(m))return bad(D,'اكتب الميزانية رقم.','sm');
  save(D,col.set.doc('main'),{open:raw===ed.was?conf.open:Math.round(((neg?-b:b)-flow())*100)/100,budget:m,name:$('sn2').value.trim()},()=>say('اتحفظ'))};
@@ -360,7 +360,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  else if(d.eg)openG(g);
  else if(d.newcat)openC(d.newcat);
  else if(d.ren){const c=cat(d.ren);openC(c.kind,c)}
- else if(d.hide){const c=cat(d.hide);b.disabled=true;try{await lim(col.cats.doc(c.id).set({kind:c.kind,name:c.name,budget:c.budget||0,total:c.total||0,totals:c.totals||{},hidden:!c.hidden}))}catch(x){say(why(x));render()}}
+ else if(d.hide){const c=cat(d.hide);b.disabled=true;try{await lim(col.cats.doc(c.id).set({nostu:!!c.nostu,kind:c.kind,name:c.name,budget:c.budget||0,total:c.total||0,totals:c.totals||{},hidden:!c.hidden}))}catch(x){say(why(x));render()}}
 });
 const FI=['amt','date','note','cat','gsel','gn','ga','gm','gs','gt','gp','cn','sb','sm','sn','sp','ct','cb','sn2'];let back=null;
 window.claude?.hot?.snapshot(()=>{const d=document.querySelector('dialog[open]');return{view,month,d:d?.id,ed:d?ed:null,touched,v:d?Object.fromEntries(FI.map(i=>[i,$(i).value])):null}});
