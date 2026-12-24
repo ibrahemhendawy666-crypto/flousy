@@ -171,7 +171,7 @@ button.dr{width:100%;text-align:start;border-radius:0}.dr>svg.i{width:18px;heigh
 <div class="seg" id="ks"><button type="button" data-kind="out">مصروف</button><button type="button" data-kind="in">دخل</button></div>
 <label class="am"><input id="amt" inputmode="decimal" autocomplete="off" placeholder="0" aria-label="المبلغ بالجنيه"><span>ج.م</span></label>
 <select id="cat" hidden></select><div class="grid" id="cg" role="group" aria-label="الفئة"></div>
-<div id="stu"><div class="pair"><label>عدد الطلاب اللي دفعوا<input id="sn" inputmode="numeric" autocomplete="off"></label><label>المبلغ على كل طالب<input id="sp" inputmode="decimal" autocomplete="off"></label></div><p class="mut" id="sh"></p></div>
+<div id="stu"><div class="pair"><label><span id="snl">عدد الطلاب اللي دفعوا</span><input id="sn" inputmode="numeric" autocomplete="off"></label><label><span id="spl">المبلغ على كل طالب</span><input id="sp" inputmode="decimal" autocomplete="off"></label></div><p class="mut" id="sh"></p></div>
 <label id="gl">الجمعية<select id="gsel"></select></label>
 <div class="pair"><label>التاريخ<input id="date" type="date"></label><label>ملاحظة<input id="note" maxlength="200" autocomplete="off" placeholder="اختياري"></label></div>
 <p class="err" role="alert"></p><div class="acts"><button class="pri go">حفظ</button><button type="button" class="pl" data-close>إلغاء</button><button type="button" class="ou" id="delt">حذف</button></div></form></dialog>
@@ -228,7 +228,7 @@ const DEF=[['i1','in','أولى ثانوي'],['i2','in','تالتة إعدادي
 ['o1','out','ليا'],['o2','out','البيت'],['o3','out','الدرس'],['o4','out','فرعيات'],['gout','out','جمعيات']];
 const cap='M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5M22 9v6',tag='M3 3h8l10 10-8 8L3 11zM7.5 7.5v.01';
 const IC={i1:[cap,'#22627c,#7fc0df'],i2:[cap,'#8a5a00,#e5b95c'],i3:[cap,'#a3265f,#f191bb'],i4:['M4 4h6a2 2 0 012 2v14a2 2 0 00-2-2H4zM20 4h-6a2 2 0 00-2 2v14a2 2 0 012-2h6z','#b04a00,#ffa066'],i5:['M12 5v14M5 12h14','#0b6b5f,#6fd0c2'],gin:['M12 3v12M7 10l5 5 5-5M4 20h16','#22627c,#7fc0df'],
-o1:['M12 4a4 4 0 100 8 4 4 0 000-8M4 21c1-8 15-8 16 0','#b04a00,#ffa066'],o2:['M3 11l9-8 9 8v10H3zM10 21v-6h4v6','#22627c,#7fc0df'],o3:['M3 4h18v12H3zM12 16v5M8 21h8M7 8h6M7 12h9','#0b6b5f,#6fd0c2'],gout:['M8 5a3 3 0 100 6 3 3 0 000-6M2 20c0-7 12-7 12 0M16 5a3 3 0 010 6M17 14c3 0 5 2 5 6','#a3265f,#f191bb'],o4:['M5 11a1 1 0 100 2 1 1 0 000-2M12 11a1 1 0 100 2 1 1 0 000-2M19 11a1 1 0 100 2 1 1 0 000-2','#8a5a00,#e5b95c']};
+o1:['M12 4a4 4 0 100 8 4 4 0 000-8M4 21c1-8 15-8 16 0','#b04a00,#ffa066'],o2:['M3 11l9-8 9 8v10H3zM10 21v-6h4v6','#22627c,#7fc0df'],o3:['M3 4h18v12H3zM12 16v5M8 21h8M7 8h6M7 12h9','#0b6b5f,#6fd0c2'],gout:['M8 5a3 3 0 100 6 3 3 0 000-6M2 20c0-7 12-7 12 0M16 5a3 3 0 010 6M17 14c3 0 5 2 5 6','#a3265f,#f191bb'],'md-m1':['M4 4h6a2 2 0 012 2v14a2 2 0 00-2-2H4zM20 4h-6a2 2 0 00-2 2v14a2 2 0 012-2h6z','#22627c,#7fc0df'],'md-m2':['M4 4h6a2 2 0 012 2v14a2 2 0 00-2-2H4zM20 4h-6a2 2 0 00-2 2v14a2 2 0 012-2h6z','#8a5a00,#e5b95c'],'md-m3':['M4 4h6a2 2 0 012 2v14a2 2 0 00-2-2H4zM20 4h-6a2 2 0 00-2 2v14a2 2 0 012-2h6z','#a3265f,#f191bb'],'md-mgeo':['M4 4h6a2 2 0 012 2v14a2 2 0 00-2-2H4zM20 4h-6a2 2 0 00-2 2v14a2 2 0 012-2h6z','#0b6b5f,#6fd0c2'],'md-geo':['M3 20l6-11 4 6 3-4 5 9zM9 9l2 3','#0b6b5f,#6fd0c2'],'md-salaf':['M4 12a8 8 0 0114-5.300M20 12a8 8 0 01-14 5.300M18 3v4h-4M6 21v-4h4','#22627c,#7fc0df'],'md-maash':['M3 7h16a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2zM3 7l12-4v4M16 13.500h.01','#8a5a00,#e5b95c'],'md-qabd':['M3 7h18v10H3zM12 9.500a2.500 2.500 0 100 5 2.500 2.500 0 000-5','#0b6b5f,#6fd0c2'],o4:['M5 11a1 1 0 100 2 1 1 0 000-2M12 11a1 1 0 100 2 1 1 0 000-2M19 11a1 1 0 100 2 1 1 0 000-2','#8a5a00,#e5b95c']};
 const PAL=['#22627c,#7fc0df','#8a5a00,#e5b95c','#a3265f,#f191bb','#0b6b5f,#6fd0c2'];
 const col2=id=>`light-dark(${IC[id]?.[1]||PAL[[...id].reduce((a,c)=>a+c.charCodeAt(0),0)%4]})`;
 const ico=id=>`<span class="ic" style="color:${col2(id)}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${(IC[id]||[tag])[0]}"/></svg></span>`;
@@ -239,7 +239,7 @@ const sum=(a,k)=>Math.round(a.reduce((s,t)=>s+(t.kind===k?t.amount:0),0)*100)/10
 const build=()=>{cats=DEF.map(([id,kind,name])=>({id,kind,name,...over[id]}));for(const id in over)if(!DEF.some(d=>d[0]===id))cats.push({id,...over[id]})};
 
 const EG='ج.م',rel=d=>d===today()?'اليوم':(x=>{x.setDate(x.getDate()-1);return d===x.getFullYear()+'-'+p2(x.getMonth()+1)+'-'+p2(x.getDate())})(new Date())?'أمس':dt(d,{day:'numeric',month:'long'});
-const txRow=(t,day)=>{const x=[day?rel(t.date):'',t.n?'عدد الطلاب '+t.n:'',t.gam?gam.find(g=>g.id===t.gam)?.name:'',t.note].filter(Boolean).join(day?' · ':' | ');return `<button type="button" class="row" data-tx="${esc(t.id)}">${ico(t.cat)}<span><b>${esc(cat(t.cat).name)}</b>${x?`<small>${esc(x)}</small>`:''}</span><em class="${t.kind==='in'?'inn':'ou'}"><span class="n">${t.kind==='in'?'+':'-'}${fmt(t.amount)}</span> ${EG}</em></button>`};
+const txRow=(t,day)=>{const x=[day?rel(t.date):'',t.n?(cat(t.cat).memo?'العدد ':'عدد الطلاب ')+t.n:'',t.gam?gam.find(g=>g.id===t.gam)?.name:'',t.note].filter(Boolean).join(day?' · ':' | ');return `<button type="button" class="row" data-tx="${esc(t.id)}">${ico(t.cat)}<span><b>${esc(cat(t.cat).name)}</b>${x?`<small>${esc(x)}</small>`:''}</span><em class="${t.kind==='in'?'inn':'ou'}"><span class="n">${t.kind==='in'?'+':'-'}${fmt(t.amount)}</span> ${EG}</em></button>`};
 let lk='all';
 const newest=(a,b)=>a.date<b.date?1:a.date>b.date?-1:b.at-a.at;
 function render(){
@@ -257,7 +257,7 @@ function render(){
   const S=[...debts].sort((x,y)=>x.date<y.date?1:-1),on=S.filter(d=>rest(d)>0),off=S.filter(d=>rest(d)<=0);
   $('debts').innerHTML=(on.map(card).join('')||(off.length?'':empty('مفيش سُلف لسه','سجّل الفلوس اللي سلفتها أو استلفتها، وكل دفعة بترجع، والدفتر يحسب فاضل كام.')))+(off.length?`<details class="dn"><summary>اتسددت (${off.length})</summary>${off.map(card).join('')}</details>`:'')}
  set('lg',gam.length?`عدد الجمعيات ${gam.length}، صافيك من غيرها ${fmt(R(sum(G,'in')-sum(G,'out')))}`:'ضيف جمعياتك وتابع الأقساط');
- {const Z=cats.filter(c=>isStu(c.id)&&!c.hidden&&totOf(c,month).v),t=Z.reduce((a,c)=>a+totOf(c,month).v,0),n=M.reduce((a,x)=>a+(Z.some(c=>c.id===x.cat)&&x.n||0),0);set('ls',t?`دفع ${n} من ${t} الشهر ده`:'حدد عدد كل فرقة وتابع مين دفع')}
+ {const Z=cats.filter(c=>isStu(c.id)&&!c.hidden&&!c.memo&&totOf(c,month).v),t=Z.reduce((a,c)=>a+totOf(c,month).v,0),n=M.reduce((a,x)=>a+(Z.some(c=>c.id===x.cat)&&x.n||0),0);set('ls',t?`دفع ${n} من ${t} الشهر ده`:'حدد عدد كل فرقة وتابع مين دفع')}
  $('eye').setAttribute('aria-label',hid?'إظهار الأرقام':'إخفاء الأرقام');$('eye').setAttribute('aria-pressed',hid);$('eye').style.background=hid?'var(--btn)':'';$('eye').style.color=hid?'#fff':'';$('sets').disabled=$('mset').disabled=$('mnm').disabled=$('bk').disabled=$('rs').disabled=!ready;
  {const T=hk==='in'?I:O,A=cats.filter(c=>c.kind===hk).map(c=>({c,s:sum(M.filter(t=>t.cat===c.id),hk)})).filter(x=>x.s||!x.c.hidden),W=A.filter(x=>x.s).sort((a,b)=>b.s-a.s);
   $('stk').innerHTML=W.length?`<div class="stk" aria-hidden="true">${W.map(({c,s})=>{const q=s/T*100;return `<span style="flex:${s} 1 0;background:${col2(c.id)}">${q>=20?esc(c.name):''}${q>=11?`<b>${q.toFixed(1)}%</b>`:''}</span>`}).join('')}</div>`:'';
@@ -269,9 +269,9 @@ function render(){
   set('rate2',(I?Math.round((I-O)/I*100):0)+'%');$('rate2').className='n';set('avd',fmt(R(O/days))+' '+EG);set('top',tp?.s?tp.c.name:'لسه مفيش');set('cnt2',M.length);set('avt',fmt(E.length?R(O/E.length):0)+' '+EG);
   $('rec').innerHTML=[...M].sort(newest).slice(0,5).map(t=>txRow(t,1)).join('')||'<p class="mut" style="margin:8px 0;text-align:center">لسه مفيش معاملات الشهر ده.</p>'}
  document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===hk));
- {const A=cats.filter(c=>isStu(c.id)&&!c.hidden).map(c=>({c,n:M.reduce((a,t)=>a+(t.cat===c.id&&t.n||0),0)})),W=A.filter(x=>totOf(x.c,month).v);
+ {const A=cats.filter(c=>isStu(c.id)&&!c.hidden&&!c.memo).map(c=>({c,n:M.reduce((a,t)=>a+(t.cat===c.id&&t.n||0),0)})),W=A.filter(x=>totOf(x.c,month).v);
   $('stc').hidden=!A.length;$('stc').innerHTML='<div class="hd"><h2>الطلاب في '+esc(dt(month,{month:'long'}))+'</h2></div>'+(W.length?'':'<p class="mut" style="margin:0">دوس على كل فرقة واكتب عدد طلابها، والدفتر يقولك فاضل كام لسه مدفعوش.</p>')+A.map(({c,n})=>{const o=totOf(c,month),T=o.v,l=T-n,pv=totOf(c,shift(month,-1)).v,df=o.from===month&&pv?T-pv:0;return `<button type="button" class="sr" data-ren="${esc(c.id)}"><span><b>${esc(c.name)}</b><em${T?'':' style="color:var(--ac);font-weight:500"'}>${T?`${n} من ${T}`:'حدد العدد'}</em></span>${T?`<div class="meter"><i style="width:${Math.min(100,n/T*100)}%"></i></div><small>${l>0?`لسه مدفعوش: <b class="ou">${l}</b>`:l===0?'<b class="inn">كلهم دفعوا</b>':`المسجل زيادة عن العدد الكلي بـ ${-l}`}</small>${o.from&&o.from!==month?`<small>العدد من ${dt(o.from,{month:'long'})}، دوس لو اتغيّر</small>`:df?`<small>${df>0?'زاد':'قل'} ${Math.abs(df)} عن الشهر اللي قبله</small>`:''}`:n?`<small>اللي دفعوا: ${n}</small>`:''}</button>`}).join('')}
- for(const k of ['in','out'])$('c'+k).innerHTML=cats.filter(c=>c.kind===k).map(c=>`<div class="cat ${c.hidden?'off':''}">${ico(c.id)}<span>${esc(c.name)}${isStu(c.id)&&totOf(c,month).v?`<br><small class="mut">عدد الطلاب ${totOf(c,month).v}</small>`:''}</span><button type="button" style="color:var(--ac)" data-ren="${esc(c.id)}">تعديل</button>${/^g(in|out)$/.test(c.id)?'':`<button type="button" class="mut" data-hide="${esc(c.id)}">${c.hidden?'إظهار':'إخفاء'}</button>`}</div>`).join('');
+ for(const k of ['in','out'])$('c'+k).innerHTML=cats.filter(c=>c.kind===k).map(c=>`<div class="cat ${c.hidden?'off':''}">${ico(c.id)}<span>${esc(c.name)}${isStu(c.id)&&!c.memo&&totOf(c,month).v?`<br><small class="mut">عدد الطلاب ${totOf(c,month).v}</small>`:''}</span><button type="button" style="color:var(--ac)" data-ren="${esc(c.id)}">تعديل</button>${/^g(in|out)$/.test(c.id)?'':`<button type="button" class="mut" data-hide="${esc(c.id)}">${c.hidden?'إظهار':'إخفاء'}</button>`}</div>`).join('');
  const ms=[...new Set(tx.map(t=>t.date.slice(0,7)))].sort().slice(-6),H=ms.map(m=>{const a=tx.filter(t=>t.date.startsWith(m));return{m,i:sum(a,'in'),o:sum(a,'out')}}),mx=Math.max(1,...H.flatMap(h=>[h.i,h.o]));
  $('hist').innerHTML=H.length<2?'':'<div class="card"><h2>الشهور اللي فاتت</h2><div class="bars">'+H.map(h=>`<button type="button" class="${h.m===month?'on':''}" data-m="${h.m}" aria-label="${mn(h.m)}، دخل ${fmt(h.i)}، مصروف ${fmt(h.o)}"><div><i class="inn" style="height:${h.i/mx*100}%"></i><i class="ou" style="height:${h.o/mx*100}%"></i></div>${dt(h.m,{month:'short'})}</button>`).join('')+'</div><p class="mut" style="margin:8px 0 0"><b class="inn">الدخل</b> جنب <b class="ou">المصروف</b>. دوس على شهر تفتحه.</p></div>';
  const f=$('fc').value||'';$('fc').innerHTML='<option value="">كل الفئات</option>'+cats.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');$('fc').value=f;
@@ -301,9 +301,9 @@ function chips(){$('cg').innerHTML=[...$('cat').options].map(o=>`<button type="b
 const totOf=(c,m)=>{const k=Object.keys(c.totals||{}).filter(x=>x<=m).sort().pop();return k?{v:c.totals[k],from:k}:{v:c.total||0,from:''}};
 const isStu=id=>{const c=cats.find(c=>c.id===id);return c?.kind==='in'&&c.id!=='i5'&&c.id!=='gin'&&!c.nostu};
 function calc(){const n=num($('sn').value),p=num($('sp').value),ok=Number.isInteger(n)&&n>0&&p>0;if(ok)$('amt').value=Math.round(n*p*100)/100;hintS()}
-function hintS(){const n=num($('sn').value),p=num($('sp').value),a=num($('amt').value);$('sh').textContent=n>0&&p>0?`${n} × ${p} = ${Math.round(n*p*100)/100} ج.م`:n>0&&a>0?`متوسط الطالب ${Math.round(a/n*100)/100} ج.م`:'اكتب الاتنين والإجمالي يتحسب لوحده، أو العدد بس.'}
+function hintS(){const n=num($('sn').value),p=num($('sp').value),a=num($('amt').value);$('sh').textContent=n>0&&p>0?`${n} × ${p} = ${Math.round(n*p*100)/100} ج.م`:n>0&&a>0?`${cats.find(c=>c.id===$('cat').value)?.memo?'متوسط المذكرة':'متوسط الطالب'} ${Math.round(a/n*100)/100} ج.م`:'اكتب الاتنين والإجمالي يتحسب لوحده، أو العدد بس.'}
 function lastP(){if(ed.old||ed.man)return;const t=isStu($('cat').value)&&[...tx].sort(newest).find(t=>t.cat===$('cat').value&&t.price);$('sp').value=t?t.price:'';calc()}
-function gshow(){chips();$('stu').hidden=!isStu($('cat').value);{const g=$('ft').querySelector('.go');g.classList.toggle('gi',ed?.k==='in');g.classList.toggle('gx',ed?.k==='out')}const on=/^g(in|out)$/.test($('cat').value)&&gam.length;$('gl').hidden=!on;if(!on)$('gsel').value=''}
+function gshow(){chips();$('stu').hidden=!isStu($('cat').value);{const mm=!!cats.find(c=>c.id===$('cat').value)?.memo;$('snl').textContent=mm?'عدد المذكرات':'عدد الطلاب اللي دفعوا';$('spl').textContent=mm?'سعر المذكرة':'المبلغ على كل طالب'}{const g=$('ft').querySelector('.go');g.classList.toggle('gi',ed?.k==='in');g.classList.toggle('gx',ed?.k==='out')}const on=/^g(in|out)$/.test($('cat').value)&&gam.length;$('gl').hidden=!on;if(!on)$('gsel').value=''}
 function openTx(k,t={}){
  $('dth').textContent=t.id?(k==='in'?'تعديل دخل':'تعديل مصروف'):(k==='in'?'سجّل دخل':'سجّل مصروف');
  $('gsel').innerHTML='<option value="">من غير تحديد</option>'+gam.map(g=>`<option value="${esc(g.id)}">${esc(g.name)}</option>`).join('');
@@ -314,7 +314,7 @@ function openG(g){
  $('dgh').textContent=g?'تعديل جمعية':'جمعية جديدة';$('gn').value=g?.name||'';$('ga').value=g?.amount||'';$('gm').value=g?.months||'';$('gs').value=g?.start||today().slice(0,7);$('gt').value=g?.turn||'';$('gp').value=g?.prior||0;$('delg').hidden=!g;
  open($('dg'),{old:g,id:g?.id||col.gam.doc().id});
 }
-function openC(k,c){$('dch').textContent=c?'تعديل الفئة':'فئة جديدة';$('cn').value=c?.name||'';$('cb').value=c?.budget||'';$('cbl').hidden=k!=='out';$('ct').value=c&&totOf(c,month).v||'';$('ctm').textContent='عدد الطلاب في '+mn(month)+' (اختياري)';$('ctl').hidden=!(c?isStu(c.id):k==='in');open($('dc'),{k,m:month,was:$('ct').value,old:c,id:c?.id||col.cats.doc().id})}
+function openC(k,c){$('dch').textContent=c?'تعديل الفئة':'فئة جديدة';$('cn').value=c?.name||'';$('cb').value=c?.budget||'';$('cbl').hidden=k!=='out';$('ct').value=c&&totOf(c,month).v||'';$('ctm').textContent='عدد الطلاب في '+mn(month)+' (اختياري)';$('ctl').hidden=!(c?isStu(c.id)&&!c.memo:k==='in');open($('dc'),{k,m:month,was:$('ct').value,old:c,id:c?.id||col.cats.doc().id})}
 const paid=d=>(d.pays||[]).reduce((a,p)=>a+p.amount,0),rest=d=>Math.round((d.amount-(d.prior||0)-paid(d))*100)/100;
 const dflow=()=>debts.reduce((a,d)=>a+(d.kind==='lent'?1:-1)*(paid(d)-(d.old?0:d.amount)),0);
 const flow=()=>sum(tx,'in')-sum(tx,'out')+dflow();
@@ -334,7 +334,7 @@ $('fg').onsubmit=e=>{e.preventDefault();if($('fg').querySelector('.go').disabled
 $('fc2').onsubmit=e=>{e.preventDefault();if($('fc2').querySelector('.go').disabled)return;const n=$('cn').value.trim();if(!n)return bad($('dc'),'اكتب اسم الفئة.','cn');
  const T=$('ctl').hidden||!$('ct').value.trim()?0:num($('ct').value);if(!Number.isInteger(T))return bad($('dc'),'عدد الطلاب لازم يكون رقم صحيح.','ct');
  const cb=$('cbl').hidden||!$('cb').value.trim()?0:num($('cb').value);if(isNaN(cb))return bad($('dc'),'اكتب الميزانية رقم.','cb');const totals={...(ed.old?.totals||{})};if($('ct').value.trim()!==ed.was)totals[ed.m]=T;
- save($('dc'),col.cats.doc(ed.id),{nostu:!!ed.old?.nostu,budget:cb,total:ed.old?.total||0,totals,kind:ed.k,name:n,hidden:!!ed.old?.hidden},()=>say('اتحفظت الفئة'))};
+ save($('dc'),col.cats.doc(ed.id),{nostu:!!ed.old?.nostu,memo:!!ed.old?.memo,budget:cb,total:ed.old?.total||0,totals,kind:ed.k,name:n,hidden:!!ed.old?.hidden},()=>say('اتحفظت الفئة'))};
 $('fs').onsubmit=e=>{e.preventDefault();if($('fs').querySelector('.go').disabled)return;const D=$('ds'),raw=$('sb').value.trim(),neg=/^[-−]/.test(raw),b=num(raw.replace(/^[-−]/,'')||0),m=num($('sm').value||0);
  if(isNaN(b))return bad(D,'اكتب الرصيد رقم.','sb');if(isNaN(m))return bad(D,'اكتب الميزانية رقم.','sm');
  save(D,col.set.doc('main'),{open:raw===ed.was?conf.open:Math.round(((neg?-b:b)-flow())*100)/100,budget:m,name:$('sn2').value.trim()},()=>say('اتحفظ'))};
@@ -388,7 +388,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  else if(d.pd){const x=debts.find(y=>y.id===d.pd);openP(x,x.pays.find(y=>y.id===d.pi))}
  else if(d.newcat)openC(d.newcat);
  else if(d.ren){const c=cat(d.ren);openC(c.kind,c)}
- else if(d.hide){const c=cat(d.hide);b.disabled=true;try{await lim(col.cats.doc(c.id).set({nostu:!!c.nostu,kind:c.kind,name:c.name,budget:c.budget||0,total:c.total||0,totals:c.totals||{},hidden:!c.hidden}))}catch(x){say(why(x));render()}}
+ else if(d.hide){const c=cat(d.hide);b.disabled=true;try{await lim(col.cats.doc(c.id).set({nostu:!!c.nostu,memo:!!c.memo,kind:c.kind,name:c.name,budget:c.budget||0,total:c.total||0,totals:c.totals||{},hidden:!c.hidden}))}catch(x){say(why(x));render()}}
 });
 const FI=['amt','date','note','cat','gsel','gn','ga','gm','gs','gt','gp','cn','sb','sm','sn','sp','ct','cb','sn2'];let back=null;
 window.claude?.hot?.snapshot(()=>{const d=document.querySelector('dialog[open]');return{view,month,d:d?.id,ed:d?ed:null,touched,v:d?Object.fromEntries(FI.map(i=>[i,$(i).value])):null}});
