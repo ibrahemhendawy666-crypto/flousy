@@ -8,9 +8,9 @@ def r(a,b):
 s=re.sub(r'<meta name="claude:search"[^>]*>\n','',s);s=re.sub(r'<link rel="stylesheet" href="https://fonts[^>]*>\n','',s)
 r('initial-scale=1">','''initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="فلوسي"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="My Money"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#cdeafd" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#1b4a69" media="(prefers-color-scheme:dark)">''')
-r('<title>دفتر فلوسي','<title>فلوسي')
+r('<title>دفتر فلوسي','<title>My Money')
 r('<style>','''<style>
 @font-face{font-family:Alexandria;src:url(arabic.woff2);font-weight:100 900;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC}
 @font-face{font-family:Alexandria;src:url(latin.woff2);font-weight:100 900;unicode-range:U+0000-00FF,U+2000-206F}''')
@@ -34,7 +34,7 @@ navigator.storage?.persist?.().catch(()=>{});navigator.serviceWorker?.register('
 {
 ''')
 open(A+'index.html','w').write(s)
-open(A+'manifest.webmanifest','w').write('{"name":"فلوسي","short_name":"فلوسي","lang":"ar","dir":"rtl","start_url":"./","scope":"./","display":"standalone","background_color":"#f0f8fe","theme_color":"#cdeafd","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}')
+open(A+'manifest.webmanifest','w').write('{"name":"My Money","short_name":"My Money","lang":"ar","dir":"rtl","start_url":"./","scope":"./","display":"standalone","background_color":"#f0f8fe","theme_color":"#cdeafd","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}')
 open(A+'sw.js','w').write('''const C='flousy-%s',F=['./','manifest.webmanifest','arabic.woff2','latin.woff2','icon-180.png','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('flousy-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
