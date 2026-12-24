@@ -1,0 +1,39 @@
+name: daily-reminder
+
+on:
+  schedule:
+    # 01:50 Cairo time in winter (UTC+2) and in summer (UTC+3); send.py picks the right run.
+    - cron: "50 22,23 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pywebpush==2.5.0
+      - name: Send reminder
+        env:
+          PUSH_CONFIG: ${{ secrets.PUSH_CONFIG }}
+          FORCE: ${{ github.event_name == 'workflow_dispatch' }}
+        run: python push/send.py
+      - name: Keep the schedule alive
+        # GitHub pauses schedules after 60 days without commits; one tiny commit a month prevents that.
+        if: github.event_name == 'schedule'
+        run: |
+          month=$(date -u +%Y-%m)
+          if [ "$(cat push/alive.txt 2>/dev/null)" != "$month" ]; then
+            echo "$month" > push/alive.txt
+            git config user.name "github-actions[bot]"
+            git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+            git add push/alive.txt
+            git commit -m "Keep reminder schedule active"
+            git push
+          fi
