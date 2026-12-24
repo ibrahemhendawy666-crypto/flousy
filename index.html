@@ -417,7 +417,7 @@ async function start(){
  try{
   const [db,user]=await Promise.all([window.claude?.use('db'),window.claude?.use('user')]),id=await user?.id();if(!db||!id)return fail();
   const r='data/users/'+id+'/lists/';col={tx:db.collection(r+'tx'),gam:db.collection(r+'gam'),cats:db.collection(r+'cats'),set:db.collection(r+'set'),debts:db.collection(r+'debts')};
-  const seen=new Set(),sub=(k,f)=>col[k].onSnapshot(s=>{f(s.docs.map(d=>({...d.data(),id:d.id})));if(!s.metadata.fromCache)seen.add(k);if(seen.size===5&&!ready){ready=true;clearTimeout(t);m.hidden=true}render();if(ready&&back)restore()},fail);
+  let pend=0;const seen=new Set(),sub=(k,f)=>col[k].onSnapshot(s=>{f(s.docs.map(d=>({...d.data(),id:d.id})));if(!s.metadata.fromCache)seen.add(k);if(seen.size===5&&!ready){ready=true;clearTimeout(t);m.hidden=true}if(!pend){pend=1;setTimeout(()=>{pend=0;render();if(ready&&back)restore()})}},fail);
   sub('tx',a=>tx=a);sub('debts',a=>debts=a);sub('set',a=>conf={open:0,budget:0,...a.find(x=>x.id==='main')});sub('gam',a=>gam=a.sort((x,y)=>x.at-y.at));sub('cats',a=>over=Object.fromEntries(a.map(({id,...c})=>[id,c])));
  }catch(e){fail()}
 }
