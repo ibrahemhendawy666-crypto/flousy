@@ -127,6 +127,20 @@ button.dr{width:100%;text-align:start;border-radius:0}.dr>svg.i{width:18px;heigh
 .pays{margin-top:8px;border-top:1px solid var(--line)}.pays button{display:flex;justify-content:space-between;width:100%;min-height:40px;padding:6px 0;font-size:13px;border-radius:0}.pays button+button{border-top:1px solid var(--line)}.pays em{font-style:normal;font-weight:700}
 .done{opacity:.75}details.dn summary{cursor:pointer;color:var(--mut);font-size:14px;padding:10px 4px;min-height:44px}
 .chk{display:flex;gap:10px;align-items:flex-start;color:var(--ink)}.chk input{width:22px;height:22px;min-height:0;margin:2px 0 0;flex:none;appearance:auto;accent-color:var(--btn)}
+/* زجاج */
+:root{--glass:light-dark(#ffffff94,#16252f8c);--glass2:light-dark(#ffffffde,#14212be6);--gb:light-dark(#ffffffd9,#ffffff1f);--blur:blur(18px) saturate(170%)}
+body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;background:radial-gradient(40% 32% at 88% 22%,light-dark(#9fd3f7,#1b4d6e) 0,transparent 70%),radial-gradient(38% 30% at 8% 48%,light-dark(#bdebd3,#143f33) 0,transparent 70%),radial-gradient(42% 30% at 80% 78%,light-dark(#ffd3cb,#4a2330) 0,transparent 70%),radial-gradient(36% 26% at 20% 96%,light-dark(#cfe0ff,#1d2b55) 0,transparent 70%),var(--bg)}
+body{background:transparent}html{background:var(--bg)}
+.card:not(.gam),.s3 button,.c3 button,.a3>div,.mbar .mon,.mbar select,#q,.find input,.find select,.ml,#msg,nav{background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--gb)}
+nav{border-width:1px 0 0}
+dialog{background:var(--glass2);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--gb)}
+#dm{background:light-dark(#f0f8fee6,#0b141be6)}
+.io button,.io button+button{background:color-mix(in srgb,currentColor 11%,transparent)}
+.seg{background:light-dark(#e3f1fbb3,#1e303db3)}
+.seg button[aria-pressed=true]{background:light-dark(#ffffffe6,#2a3f4ee6)}
+#stu{background:light-dark(#e3f1fbb3,#1e303db3)}
+.mbar .mon,.mbar select,#q,.c3 button,.a3>div{border-color:var(--gb)}
+.c3 button[aria-pressed=true]{background:color-mix(in srgb,var(--ac) 16%,transparent);border-color:var(--ac)}
 </style></head><body>
 <header id="hero" class="home">
 <svg class="art" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="40" cy="30" r="150" fill="#ffffff30"/><circle cx="40" cy="30" r="95" fill="#ffffff30"/><path d="M-20 330C90 230 220 390 420 210V420H-20z" fill="#ffffff2e"/></svg>
