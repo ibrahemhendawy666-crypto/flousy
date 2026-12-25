@@ -612,7 +612,7 @@ const okN=x=>typeof x==='number'&&isFinite(x)&&x>=0,okM=x=>/^\d{4}-(0[1-9]|1[0-2
  sav:m=>/^(in|out|tocash|buy|sell)$/.test(m.type)&&okN(m.amount)&&(m.grams===undefined||okN(m.grams))&&(m.unit===undefined||/^(egp|gold)$/.test(m.unit))&&/^\d{4}-\d\d-\d\d$/.test(m.date),
  apt:x=>okS(x.cat)&&okN(x.amount)&&/^\d{4}-\d\d-\d\d$/.test(x.date)&&/^(cash|sav)$/.test(x.src),
  set:c=>c.id==='main'&&Number.isFinite(c.open)&&okN(c.budget)&&(c.name===undefined||okS(c.name))};
-$('bk').onclick=$('bkb').onclick=async()=>{const t=dump();if(window.saveCopy){if(await window.saveCopy(t,'my-money-'+today()+'.json',say)){try{localStorage.setItem(LBK,Date.now())}catch(e){}bkUI();sumSave()}return}try{await navigator.clipboard.writeText(t);say('اتنسخت البيانات')}catch(e){say('النسخ منجحش. جرّب تاني.')}};
+$('bk').onclick=$('bkb').onclick=async()=>{const t=dump();if(window.saveCopy){if(await window.saveCopy(t,'my-money-backup.json',say)){try{localStorage.setItem(LBK,Date.now())}catch(e){}bkUI();sumSave()}return}try{await navigator.clipboard.writeText(t);say('اتنسخت البيانات')}catch(e){say('النسخ منجحش. جرّب تاني.')}};
 $('rs').onclick=()=>{$('rt').value='';$('rf').value='';$('rfl').hidden=!window.saveCopy;open($('dr'),{})};
 $('fr').onsubmit=async e=>{e.preventDefault();const D=$('dr'),b=D.querySelector('.go');if(b.disabled)return;let o;
  try{o=JSON.parse($('rf').files[0]?await $('rf').files[0].text():$('rt').value);if(o){o.debts??=[];o.sav??=[];o.apt??=[]}if(o.app!=='flousy'||!Object.keys(OK).every(k=>Array.isArray(o[k])&&o[k].every(x=>x&&/^[\w-]{1,100}$/.test(x.id)&&OK[k](x))))throw 0}catch(x){return bad(D,'دي مش نسخة سليمة من الدفتر، أو ناقص منها جزء.','rt')}

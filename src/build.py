@@ -15,7 +15,7 @@ r('<style>','''<style>
 @font-face{font-family:Alexandria;src:url(arabic.woff2);font-weight:100 900;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC}
 @font-face{font-family:Alexandria;src:url(latin.woff2);font-weight:100 900;unicode-range:U+0000-00FF,U+2000-206F}''')
 r('</style>','header{padding-top:calc(14px + env(safe-area-inset-top))}nav{padding-bottom:max(10px,env(safe-area-inset-bottom))}dialog{padding-bottom:max(26px,env(safe-area-inset-bottom))}\n</style>')
-r('انسخ بياناتك واحفظها في الملاحظات، أو انقلها للأبلكيشن على موبايلك.','بياناتك على الموبايل ده بس. احفظ نسخة في الملفات أو iCloud كل فترة عشان متضيعش.')
+r('انسخ بياناتك واحفظها في الملاحظات، أو انقلها للأبلكيشن على موبايلك.','بياناتك على الموبايل ده بس. دوس حفظ نسخة، ثم حفظ في الملفات، واختار نفس الفولدر كل مرة. ولو سألك تستبدل الملف القديم، قول آه، فتفضل عندك نسخة واحدة جديدة.')
 r('نسخ البيانات</button>','حفظ نسخة</button>')
 r("'الحفظ منجحش. اتأكد من النت وجرّب تاني.'","'الحفظ منجحش. جرّب تاني.'")
 r('<script>\n{\n','''<script>
