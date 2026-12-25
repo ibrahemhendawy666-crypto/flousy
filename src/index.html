@@ -629,6 +629,7 @@ $('fp').onsubmit=e=>{e.preventDefault();if($('fp').querySelector('.go').disabled
  const np={id:p?.id||Date.now().toString(36),amount:a,date:dd,note:$('pno').value.trim(),...(p?(p.to?{to:p.to}:{}):{to:'sav'})};save(D,col.debts.doc(d.id),{...strip(d),pays:[...(d.pays||[]).filter(x=>x.id!==np.id),np]},()=>say('اتسجلت الدفعة'))};
 $('delp').onclick=async()=>{const {d,p}=ed,D=$('dp');try{await lim(col.debts.doc(d.id).set({...strip(d),pays:(d.pays||[]).filter(x=>x.id!==p.id)}));D.close();say('اتحذفت الدفعة',()=>lim(col.debts.doc(d.id).set(strip(d))))}catch(x){D.querySelector('.err').textContent='الحذف منجحش. جرّب تاني.'}};
 $('newd').onclick=()=>openD();
+document.addEventListener('click',e=>{const d=e.target;if(d.tagName!=='DIALOG'||!d.open)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()});
 $('cst').onchange=()=>{$('ctl').hidden=!$('cst').checked||!!ed.old?.memo};
 async function delCat(c,D){const used=tx.some(t=>t.cat===c.id)||apts.some(x=>x.cat===c.id),def=DEF.some(x=>x[0]===c.id);try{if(used||def){const{id,...x}=c;await lim(col.cats.doc(c.id).set({...x,hidden:true}));D.close();say(used?'الفئة عليها معاملات، فاتخفت بس':'اتخفت الفئة')}else{await lim(col.cats.doc(c.id).delete());D.close();say('اتحذفت الفئة',()=>{const{id,...x}=c;return lim(col.cats.doc(id).set(x))})}}catch(x){D.querySelector('.err').textContent=why(x)}}
 $('cdel').onclick=()=>ed.old&&delCat(ed.old,$('dc'));
