@@ -1,4 +1,4 @@
-const C='flousy-759691769b',F=['./','manifest.webmanifest','arabic.woff2','latin.woff2','icon-180.png','icon-192.png','icon-512.png'];
+const C='flousy-05e294eb65',F=['./','manifest.webmanifest','arabic.woff2','latin.woff2','icon-180.png','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('flousy-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 const idb=()=>new Promise((r,j)=>{const q=indexedDB.open('mm',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>r(q.result);q.onerror=()=>j(q.error)}),get=async k=>{try{const d=await idb();return await new Promise(r=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r()})}catch(e){}};

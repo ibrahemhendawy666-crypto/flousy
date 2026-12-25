@@ -180,6 +180,15 @@ h2,.top h1,.gam h2{font-weight:600}.top h1{font-size:17px}
 #amt{font-weight:600}.kpb button{font-weight:600}
 .gs b{font-size:16px!important;direction:rtl!important;text-align:start!important}.gs small{display:block;font-size:12px;color:var(--mut);margin-top:2px}.gpr{display:block;font-size:13px;margin:0 2px 12px}.gpr input{margin-top:6px;background:var(--glass,var(--card));border:1px solid var(--gb,var(--line))}
 .db .gold{display:inline-block;margin-inline-start:6px;font-size:12px;border-radius:9px;padding:2px 8px;color:light-dark(#8a5a00,#f0c560);background:color-mix(in srgb,#e5b95c 22%,transparent)}
+.dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}.dgrid .db{margin:0;padding:12px 12px 10px;border-radius:20px}.db.open{grid-column:1/-1}
+.dtop{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px}.dtop b{font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.db .ed{min-height:34px;width:34px;padding:8px;border-radius:50%;background:var(--pan);color:var(--ac);flex:none}.db .ed svg.i{width:16px;height:16px}
+.db .tag{font-size:11.5px;padding:2px 7px}.db .gold{font-size:11.5px;margin:4px 0 0;display:inline-block}
+.db .big2{font-size:18px!important;margin:8px 0 6px!important;line-height:1.3}.db .big2 small{font-size:12px;font-weight:500}.db .meter{height:7px}
+.db .sm{font-size:12px;margin:6px 0 0}.db .pays button{font-size:12.5px}
+.dact{display:flex;gap:6px;margin-top:10px}.dact button{flex:1;min-height:38px;font-size:13px;padding:4px 6px;border-radius:12px}
+.dsum{gap:8px;margin-bottom:8px}.dsum div{padding:8px 12px;border-radius:16px}.dsum span{font-size:12px}.dsum b{font-size:17px}.gs b{font-size:14px!important}
+#v-debt .wide{min-height:44px;margin-bottom:12px}.gpr{font-size:12px}.gpr input{min-height:42px}
 header{padding-top:calc(14px + env(safe-area-inset-top))}nav{padding-bottom:max(10px,env(safe-area-inset-bottom))}dialog{padding-bottom:max(26px,env(safe-area-inset-bottom))}
 </style></head><body>
 <header id="hero" class="home">
@@ -334,9 +343,10 @@ function render(){
   const GL=debts.filter(isG),gsum=k=>{const m={};let v=0;for(const d of GL)if(d.kind===k&&rest(d)>0){m[d.karat||21]=(m[d.karat||21]||0)+rest(d);v+=gval(rest(d),d.karat)}const t=Object.entries(m).sort((x,y)=>y[0]-x[0]).map(([k,g])=>`${fmt(R(g))} جرام ع${k}`).join(' + ');return t?t+(v?`<small>≈ ${fmt(v)} ${EG}</small>`:''):'0'};
   $('gsum').hidden=$('gpw').hidden=!GL.length;$('dg1').innerHTML=gsum('lent');$('dg2').innerHTML=gsum('borrowed');if(document.activeElement!==$('gp'))$('gp').value=conf.gp||'';
   set('ld',A.length||B.length?[a?'ليك '+fmt(a):'',b?'عليك '+fmt(b):''].filter(Boolean).join('، '):'سجّل مين خد منك ومين ليه عندك');
-  const card=d=>{const G=isG(d),u=U(d),l=rest(d),L=d.kind==='lent',pd=R((d.prior||0)+paid(d)),P=[...(d.pays||[])].sort((x,y)=>x.date<y.date?1:-1);return `<div class="card db ${L?'':'bo'} ${l<=0?'done':''}"><div class="hd"><h2>${esc(d.person)}</h2><button type="button" data-ed="${esc(d.id)}">تعديل</button></div><span class="tag ${L?'inn':'ou'}">${L?'أقرضته':'اقترضت منه'} ${dt(d.date,{day:'numeric',month:'long',year:'numeric'})}</span>${G?`<span class="gold">دهب عيار ${d.karat||21}${d.item?' · '+esc(d.item):''}</span>`:''}<p class="big2 ${L?'inn':'ou'}">${l<=0?'اتسددت':`${L?'فاضل ليك':'فاضل عليك'} ${fmt(l)} ${u}`}</p><div class="meter"><i style="width:${d.amount?Math.min(100,pd/d.amount*100):0}%"></i></div><p>${G?'الوزن':'المبلغ'} <b>${fmt(d.amount)}${G?' جرام':''}</b>، واترد <b>${fmt(pd)}${G?' جرام':''}</b>${G&&l>0&&gval(l,d.karat)?` · قيمة الباقي ≈ <b>${fmt(gval(l,d.karat))}</b> ${EG}`:''}${d.note?' · '+esc(d.note):''}</p>${P.length?`<div class="pays">${P.map(p=>`<button type="button" data-pd="${esc(d.id)}" data-pi="${esc(p.id)}"><span>${dt(p.date,{day:'numeric',month:'long'})}${p.note?' · '+esc(p.note):''}</span><em class="${L?'inn':'ou'}">${fmt(p.amount)} ${u}</em></button>`).join('')}</div>`:''}${l>0?`<div class="acts"><button type="button" class="pri" data-dpay="${esc(d.id)}">${L?'سجّل دفعة رجعتلي':'سجّل دفعة دفعتها'}</button></div>`:''}</div>`};
+  const card=d=>{const G=isG(d),u=U(d),l=rest(d),L=d.kind==='lent',pd=R((d.prior||0)+paid(d)),P=[...(d.pays||[])].sort((x,y)=>x.date<y.date?1:-1),id=esc(d.id),op=dOpen.has(d.id),v=G&&l>0?gval(l,d.karat):0;
+   return `<div class="card db ${L?'':'bo'} ${l<=0?'done':''} ${op?'open':''}"><div class="dtop"><b>${esc(d.person)}</b><button type="button" class="ed" data-ed="${id}" aria-label="تعديل">${PEN}</button></div><span class="tag ${L?'inn':'ou'}">${L?'ليك':'عليك'} · ${dt(d.date,{day:'numeric',month:'short'})}</span>${G?`<span class="gold">ع${d.karat||21}${d.item?' · '+esc(d.item):''}</span>`:''}<p class="big2 ${L?'inn':'ou'}">${l<=0?'اتسددت':`${fmt(l)} <small>${u}</small>`}</p><div class="meter"><i style="width:${d.amount?Math.min(100,pd/d.amount*100):0}%"></i></div><p class="sm">اترد ${fmt(pd)} من ${fmt(d.amount)}${G?' جرام':''}</p><div class="more"${op?'':' hidden'}>${v?`<p class="sm">قيمة الباقي ≈ <b>${fmt(v)}</b> ${EG}</p>`:''}${d.note?`<p class="sm">${esc(d.note)}</p>`:''}${P.length?`<div class="pays">${P.map(p=>`<button type="button" data-pd="${id}" data-pi="${esc(p.id)}"><span>${dt(p.date,{day:'numeric',month:'long'})}${p.note?' · '+esc(p.note):''}</span><em class="${L?'inn':'ou'}">${fmt(p.amount)} ${u}</em></button>`).join('')}</div>`:'<p class="sm">مفيش دفعات لسه.</p>'}</div><div class="dact">${l>0?`<button type="button" class="pri" data-dpay="${id}">+ دفعة</button>`:''}<button type="button" class="pl" data-dbx="${id}" aria-expanded="${op}">${op?'أقل':'التفاصيل'}</button></div></div>`};
   const S=[...debts].sort((x,y)=>x.date<y.date?1:-1),on=S.filter(d=>rest(d)>0),off=S.filter(d=>rest(d)<=0);
-  $('debts').innerHTML=(on.map(card).join('')||(off.length?'':empty('مفيش سُلف لسه','سجّل الفلوس أو الدهب اللي سلفته أو استلفته، وكل دفعة بترجع، والدفتر يحسب فاضل كام.')))+(off.length?`<details class="dn"><summary>اتسددت (${off.length})</summary>${off.map(card).join('')}</details>`:'')}
+  $('debts').innerHTML=(on.length?`<div class="dgrid">${on.map(card).join('')}</div>`:'')+(on.length?'':(off.length?'':empty('مفيش سُلف لسه','سجّل الفلوس أو الدهب اللي سلفته أو استلفته، وكل دفعة بترجع، والدفتر يحسب فاضل كام.')))+(off.length?`<details class="dn"><summary>اتسددت (${off.length})</summary><div class="dgrid">${off.map(card).join('')}</div></details>`:'')}
  set('lg',gam.length?`عدد الجمعيات ${gam.length}، صافيك من غيرها ${fmt(R(sum(G,'in')-sum(G,'out')))}`:'ضيف جمعياتك وتابع الأقساط');
  {const Z=cats.filter(c=>isStu(c.id)&&!c.hidden&&!c.memo&&totOf(c,month).v),t=Z.reduce((a,c)=>a+totOf(c,month).v,0),n=M.reduce((a,x)=>a+(Z.some(c=>c.id===x.cat)&&x.n||0),0);set('ls',t?`دفع ${n} من ${t} الشهر ده`:'حدد عدد كل فرقة وتابع مين دفع')}
  $('eye').setAttribute('aria-label',hid?'إظهار الأرقام':'إخفاء الأرقام');$('eye').setAttribute('aria-pressed',hid);$('eye').style.background=hid?'var(--btn)':'';$('eye').style.color=hid?'#fff':'';$('sets').disabled=$('mset').disabled=$('mnm').disabled=$('mnt').disabled=$('bk').disabled=$('rs').disabled=!ready;
@@ -402,6 +412,7 @@ function openG(g){
 }
 function openC(k,c){$('dch').textContent=c?'تعديل الفئة':'فئة جديدة';$('cn').value=c?.name||'';$('cb').value=c?.budget||'';$('cbl').hidden=k!=='out';$('ct').value=c&&totOf(c,month).v||'';$('ctm').textContent='عدد الطلاب في '+mn(month)+' (اختياري)';$('ctl').hidden=!(c?isStu(c.id)&&!c.memo:k==='in');open($('dc'),{k,m:month,was:$('ct').value,old:c,id:c?.id||col.cats.doc().id})}
 const paid=d=>(d.pays||[]).reduce((a,p)=>a+p.amount,0),rest=d=>Math.round((d.amount-(d.prior||0)-paid(d))*100)/100;
+const dOpen=new Set(),PEN='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg>';
 const isG=d=>d.unit==='gold',U=d=>isG(d)?'جرام':EG,gval=(g,k)=>conf.gp>0?Math.round(g*conf.gp*(k||21)/21):0;
 const dflow=()=>debts.reduce((a,d)=>isG(d)?a:a+(d.kind==='lent'?1:-1)*(paid(d)-(d.old?0:d.amount)),0);
 const flow=()=>sum(tx,'in')-sum(tx,'out')+dflow();
@@ -498,6 +509,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  else if(d.pay)openTx('out',{cat:'gout',gam:g.id,amount:g.amount});
  else if(d.got)openTx('in',{cat:'gin',gam:g.id,amount:g.amount*g.months});
  else if(d.eg)openG(g);
+ else if(d.dbx){dOpen.has(d.dbx)?dOpen.delete(d.dbx):dOpen.add(d.dbx);render()}
  else if(d.dk){ed.k=d.dk;dk()}
  else if(d.du){ed.u=d.du;dk()}
  else if(d.ed)openD(debts.find(x=>x.id===d.ed));
