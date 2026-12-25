@@ -6,7 +6,7 @@ def r(a,b):
     global s
     assert s.count(a)==1,(s.count(a),a[:80]);s=s.replace(a,b)
 s=re.sub(r'<meta name="claude:search"[^>]*>\n','',s);s=re.sub(r'<link rel="stylesheet" href="https://fonts[^>]*>\n','',s)
-r('initial-scale=1">','''initial-scale=1,viewport-fit=cover">
+r('initial-scale=1">','''initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="My Money"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#cdeafd" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#1b4a69" media="(prefers-color-scheme:dark)">''')
